@@ -21,9 +21,25 @@
     .brand-badge { background: #ffe066; color: #111827; font-weight: 900; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
     .brand h1 { font-size: 18px; font-weight: 900; letter-spacing: -0.3px; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn { background: rgba(255,255,255,0.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.18); padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .15s; font-family: inherit; }
+    .tab-btn { background: rgba(255,255,255,0.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.18); padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .15s; font-family: inherit; position: relative; }
     .tab-btn:hover { background: rgba(255,255,255,0.2); }
     .tab-btn.active { background: #ffe066; color: #111827; border-color: #ffe066; }
+    .req-badge-cnt { display: inline-block; background: #ef4444; color: #fff; font-size: 11px; font-weight: 900; padding: 1px 7px; border-radius: 999px; margin-left: 5px; }
+    .btn-edit { background: #fff7ed; color: #c2410c; border-color: #fdba74; }
+    .btn-edit:hover { background: #ffedd5; border-color: #ea580c; color: #9a3412; }
+    .edit-modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.72); z-index: 90; align-items: center; justify-content: center; padding: 20px; }
+    .edit-modal-bg.open { display: flex; }
+    .edit-modal { background: #fff; border-radius: 18px; width: 100%; max-width: 520px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+    .edit-modal h3 { font-size: 19px; font-weight: 900; color: var(--ink); margin-bottom: 14px; }
+    .fg { margin-bottom: 12px; }
+    .fg label { display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 5px; }
+    .fg select, .fg input, .fg textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 14px; color: #111827; }
+    .fg textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+    .req-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .req-item { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .req-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: #64748b; }
+    .req-tag { background: #ffedd5; color: #c2410c; font-weight: 800; padding: 2px 9px; border-radius: 999px; font-size: 12px; }
+    .req-body { font-size: 14px; color: #111827; white-space: pre-wrap; background: #f8fafc; padding: 10px 12px; border-radius: 8px; }
     .progress-pill { font-size: 13px; font-weight: 700; color: #a7f3d0; background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.35); padding: 6px 12px; border-radius: 999px; }
 
     .hero { max-width: 1240px; margin: 24px auto 12px auto; padding: 0 20px; }
@@ -91,7 +107,8 @@
       <div class="tabs">
         <button class="tab-btn active" onclick="switchTab('threads', this)">🧵 스레드 10종 (1:1)</button>
         <button class="tab-btn" onclick="switchTab('instagram', this)">📸 인스타그램 10종 (4:5)</button>
-        <button class="tab-btn" onclick="switchTab('funnel', this)">🎁 무료 샘플 PDF &amp; DM 템플릿</button>
+        <button class="tab-btn" onclick="switchTab('requests', this)">✏️ 수정 요청함<span class="req-badge-cnt" id="reqCnt">0</span></button>
+        <button class="tab-btn" onclick="switchTab('funnel', this)">🎁 무료 샘플 &amp; DM</button>
       </div>
       <div class="progress-pill" id="progPill">게시 완료: 0 / 20</div>
     </div>
@@ -116,6 +133,32 @@
 
     <section id="panel-instagram" class="panel">
       <div class="grid" id="igGrid"></div>
+    </section>
+
+    <section id="panel-requests" class="panel">
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>📝 고객 임시 수정 요청함 (로그인 불필요)</h3>
+          <p>각 카드의 <strong>[✏️ 수정 요청]</strong> 버튼으로 담은 요청 목록입니다. 다 담은 뒤 아래 버튼으로 한 번에 전달하거나 GitHub에 영구 등록할 수 있습니다.</p>
+          <div class="btn-row" style="margin-top:12px;">
+            <button class="btn btn-primary" onclick="copyAllLocalRequests()">📋 전체 요청 복사 (카톡/DM 전달용)</button>
+            <button class="btn btn-edit" onclick="submitBatchToGitHub()">🚀 GitHub 이슈로 한 번에 등록</button>
+            <button class="btn" onclick="exportLocalRequestsJson()">💾 JSON 저장</button>
+            <button class="btn" onclick="clearLocalRequests()" style="color:#dc2626;">🗑 비우기</button>
+          </div>
+          <div class="req-list" id="localReqList"></div>
+        </div>
+
+        <div class="guide-card">
+          <h3>☁️ GitHub에 영구 등록된 수정 요청 (실시간 동기화)</h3>
+          <p>GitHub Issues(<code>kingspledu/g2-stretch-promo-hub</code>)에 등록된 모든 수정 요청이 자동으로 불러와집니다. 나중에 여기서 확인하고 바로 수정하세요.</p>
+          <div class="btn-row" style="margin-top:12px;">
+            <button class="btn btn-primary" onclick="loadGitHubIssues()">🔄 최신 요청 새로고침</button>
+            <a class="btn" href="https://github.com/kingspledu/g2-stretch-promo-hub/issues" target="_blank" rel="noopener">🔗 GitHub Issues 열기</a>
+          </div>
+          <div class="req-list" id="ghReqList"><div style="font-size:13.5px;color:#64748b;padding:10px 0;">불러오는 중...</div></div>
+        </div>
+      </div>
     </section>
 
     <section id="panel-funnel" class="panel">
@@ -166,6 +209,39 @@ Word Bank랑 Sentence Starters 덕분에 아이가 엄마 안 부르고 혼자 �
 
   <div class="modal" id="imgModal" onclick="this.classList.remove('open')">
     <img id="modalImg" src="" alt="미리보기" />
+  </div>
+
+  <div class="edit-modal-bg" id="editModalBg" onclick="if(event.target===this) closeEditModal()">
+    <div class="edit-modal">
+      <h3 id="editModalTitle">✏️ 수정 요청 등록</h3>
+      <input type="hidden" id="editCardId" />
+      <input type="hidden" id="editCardLabel" />
+      <div class="fg">
+        <label>수정할 영역 선택</label>
+        <select id="editArea">
+          <option value="이미지 메인 헤드라인">이미지 메인 헤드라인</option>
+          <option value="이미지 상단 태그 / 부제목">이미지 상단 태그 / 부제목</option>
+          <option value="이미지 하단 배지 / 브랜드명">이미지 하단 배지 / 브랜드명</option>
+          <option value="이미지 내 교체/배경색 변경">이미지 내 교체 / 배경색 변경</option>
+          <option value="피드 본문 / 타래 문구">피드 본문 / 타래 문구</option>
+          <option value="댓글 키워드 / 해시태그">댓글 키워드 / 해시태그</option>
+          <option value="기타 전체 수정">기타 전체 수정</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>요청자 이름 (선택)</label>
+        <input type="text" id="editAuthor" placeholder="예: 김대표 / 마케팅팀" />
+      </div>
+      <div class="fg">
+        <label>어떻게 수정하면 좋을지 적어주세요 *</label>
+        <textarea id="editDetail" placeholder="예: 헤드라인 '단어 외우라 잔소리 ZERO'를 '하루 15분 엄마표 영어 완성'으로 변경하고 하단에 @myaccount 넣어주세요."></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="saveLocalRequest()">📥 수정 요청함에 담기</button>
+        <button class="btn btn-edit" onclick="submitSingleToGitHub()">🚀 GitHub에 바로 등록</button>
+        <button class="btn" onclick="closeEditModal()">취소</button>
+      </div>
+    </div>
   </div>
   <div class="toast" id="toast">복사 완료!</div>
 
@@ -290,6 +366,158 @@ Word Bank랑 Sentence Starters 덕분에 아이가 엄마 안 부르고 혼자 �
       const card = document.getElementById("card-" + id);
       if (card) card.classList.toggle("posted", cb.checked);
       updateProgress();
+
+    // ---- EDIT REQUEST SYSTEM (Local Queue + GitHub Issues Sync) ----
+    const REQ_KEY = "g2_stretch_edit_requests_v1";
+    const GH_REPO = "kingspledu/g2-stretch-promo-hub";
+    let localReqs = JSON.parse(localStorage.getItem(REQ_KEY) || "[]");
+    let ghIssuesCount = 0;
+
+    function updateReqBadge() {
+      document.getElementById("reqCnt").textContent = localReqs.length + ghIssuesCount;
+    }
+
+    function openEditModal(cardId, cardLabel) {
+      document.getElementById("editCardId").value = cardId;
+      document.getElementById("editCardLabel").value = cardLabel;
+      document.getElementById("editModalTitle").textContent = `✏️ 수정 요청 등록 — ${cardLabel}`;
+      document.getElementById("editDetail").value = "";
+      document.getElementById("editModalBg").classList.add("open");
+      setTimeout(() => document.getElementById("editDetail").focus(), 50);
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModalBg").classList.remove("open");
+    }
+
+    function buildReqObj() {
+      const detail = document.getElementById("editDetail").value.trim();
+      if (!detail) { alert("수정할 내용을 입력해 주세요."); return null; }
+      return {
+        id: Date.now(),
+        cardId: document.getElementById("editCardId").value,
+        cardLabel: document.getElementById("editCardLabel").value,
+        area: document.getElementById("editArea").value,
+        author: document.getElementById("editAuthor").value.trim() || "고객",
+        detail,
+        time: new Date().toLocaleString("ko-KR")
+      };
+    }
+
+    function saveLocalRequest() {
+      const obj = buildReqObj();
+      if (!obj) return;
+      localReqs.unshift(obj);
+      localStorage.setItem(REQ_KEY, JSON.stringify(localReqs));
+      renderLocalRequests();
+      closeEditModal();
+      showToast("✅ 수정 요청함에 담겼습니다! 상단 [✏️ 수정 요청함]에서 확인하세요.");
+    }
+
+    function submitSingleToGitHub() {
+      const obj = buildReqObj();
+      if (!obj) return;
+      const title = `[수정요청] ${obj.cardId.toUpperCase()} (${obj.area})`;
+      const body = `### 대상 카드\n- ${obj.cardLabel} (\`${obj.cardId}\`)\n- 수정 영역: ${obj.area}\n- 요청자: ${obj.author}\n\n### 수정 요청 내용\n${obj.detail}`;
+      const url = `https://github.com/${GH_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      window.open(url, "_blank", "noopener");
+      closeEditModal();
+      showToast("🚀 GitHub 이슈 등록 창을 열었습니다!");
+    }
+
+    function submitBatchToGitHub() {
+      if (!localReqs.length) { alert("담긴 수정 요청이 없습니다."); return; }
+      const title = `[일괄 수정요청] 홍보 콘텐츠 ${localReqs.length}건`;
+      const body = localReqs.map((r, i) =>
+        `#### ${i+1}. ${r.cardLabel} (\`${r.cardId}\`) — ${r.area}\n- 요청자: ${r.author} (${r.time})\n- 내용:\n${r.detail}`
+      ).join("\n\n---\n\n");
+      const url = `https://github.com/${GH_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    function deleteLocalReq(id) {
+      localReqs = localReqs.filter(r => r.id !== id);
+      localStorage.setItem(REQ_KEY, JSON.stringify(localReqs));
+      renderLocalRequests();
+    }
+
+    function clearLocalRequests() {
+      if (!localReqs.length || !confirm("임시 수정 요청함을 모두 비울까요?")) return;
+      localReqs = [];
+      localStorage.setItem(REQ_KEY, JSON.stringify(localReqs));
+      renderLocalRequests();
+    }
+
+    function copyAllLocalRequests() {
+      if (!localReqs.length) { alert("담긴 수정 요청이 없습니다."); return; }
+      const txt = "[G2 Stretch 홍보 콘텐츠 수정 요청 목록]\n\n" + localReqs.map((r, i) =>
+        `${i+1}. [${r.cardId.toUpperCase()} / ${r.area}] (${r.author})\n- ${r.detail}`
+      ).join("\n\n");
+      copyText(txt, `수정 요청 ${localReqs.length}건`);
+    }
+
+    function exportLocalRequestsJson() {
+      if (!localReqs.length) { alert("담긴 수정 요청이 없습니다."); return; }
+      const blob = new Blob([JSON.stringify(localReqs, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "g2_stretch_edit_requests.json";
+      a.click();
+    }
+
+    function renderLocalRequests() {
+      const box = document.getElementById("localReqList");
+      updateReqBadge();
+      if (!localReqs.length) {
+        box.innerHTML = `<div style="font-size:13.5px;color:#64748b;padding:10px 0;">아직 담긴 수정 요청이 없습니다. 스레드/인스타 탭에서 <strong>[✏️ 수정 요청]</strong> 버튼을 눌러 등록해 보세요.</div>`;
+        return;
+      }
+      box.innerHTML = localReqs.map(r => `
+        <div class="req-item">
+          <div class="req-meta">
+            <span><span class="req-tag">${esc(r.cardId.toUpperCase())}</span> <strong>${esc(r.area)}</strong> · ${esc(r.author)}</span>
+            <span>${esc(r.time)}</span>
+          </div>
+          <div class="req-body">${esc(r.detail)}</div>
+          <div class="btn-row" style="padding-top:0;">
+            <button class="btn" onclick="copyText('${esc(r.cardId.toUpperCase())} (${esc(r.area)}) 수정 요청: ' + localReqs.find(x=>x.id===${r.id}).detail, 'AI 수정 지시문')">🤖 AI 수정 지시문 복사</button>
+            <button class="btn" onclick="deleteLocalReq(${r.id})" style="color:#dc2626;flex:0 0 auto;">삭제</button>
+          </div>
+        </div>`).join("");
+    }
+
+    async function loadGitHubIssues() {
+      const box = document.getElementById("ghReqList");
+      box.innerHTML = `<div style="font-size:13.5px;color:#64748b;padding:10px 0;">GitHub Issues 불러오는 중...</div>`;
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GH_REPO}/issues?state=open&per_page=30`);
+        const data = await res.json();
+        const issues = Array.isArray(data) ? data.filter(x => !x.pull_request) : [];
+        ghIssuesCount = issues.length;
+        updateReqBadge();
+        if (!issues.length) {
+          box.innerHTML = `<div style="font-size:13.5px;color:#64748b;padding:10px 0;">현재 열려 있는 GitHub 수정 요청이 없습니다.</div>`;
+          return;
+        }
+        box.innerHTML = issues.map(it => `
+          <div class="req-item">
+            <div class="req-meta">
+              <strong>#${it.number} ${esc(it.title)}</strong>
+              <span>${new Date(it.created_at).toLocaleDateString("ko-KR")}</span>
+            </div>
+            <div class="req-body">${esc(it.body || "")}</div>
+            <div class="btn-row" style="padding-top:0;">
+              <button class="btn btn-primary" onclick="copyText(${JSON.stringify(it.title + '\\n' + (it.body || ''))}, '이슈 #${it.number} 지시문')">🤖 AI 수정 지시문 복사</button>
+              <a class="btn" href="${it.html_url}" target="_blank" rel="noopener">GitHub에서 보기</a>
+            </div>
+          </div>`).join("");
+      } catch (e) {
+        box.innerHTML = `<div style="font-size:13.5px;color:#dc2626;padding:10px 0;">불러오기 실패: 네트워크 상태를 확인해 주세요.</div>`;
+      }
+    }
+
+    renderLocalRequests();
+    loadGitHubIssues();
     }
 
     function showToast(msg) {
@@ -356,7 +584,8 @@ Word Bank랑 Sentence Starters 덕분에 아이가 엄마 안 부르고 혼자 �
           <div class="btn-row">
             <button class="btn btn-primary" onclick="copyText(THREADS_DATA[${idx}].t1, '${d.num} 1타래')">📋 1타래 복사</button>
             <button class="btn" onclick="copyText(THREADS_DATA[${idx}].t2, '${d.num} 2타래')">📋 2타래 복사</button>
-            <button class="btn" onclick="copyText(THREADS_DATA[${idx}].t1 + '\\n\\n---\\n\\n' + THREADS_DATA[${idx}].t2, '${d.num} 전체')">📋 전체 복사</button>
+            <button class="btn" onclick="copyText(THREADS_DATA[${idx}].t1 + '\\n\\n---\\n\\n' + THREADS_DATA[${idx}].t2, '${d.num} 전체')">📋 전체</button>
+            <button class="btn btn-edit" onclick="openEditModal('${d.id}', '${d.num} ${esc(d.title)}')">✏️ 수정 요청</button>
           </div>
         </div>`;
       tg.appendChild(el);
@@ -389,14 +618,167 @@ Word Bank랑 Sentence Starters 덕분에 아이가 엄마 안 부르고 혼자 �
           <div class="tags-box">${esc(d.tags)}</div>
           <div class="btn-row">
             <button class="btn btn-primary" onclick="copyText(IG_DATA[${idx}].body + '\\n\\n' + IG_DATA[${idx}].tags, '${d.num} 본문+해시태그')">📋 전체 복사</button>
-            <button class="btn" onclick="copyText(IG_DATA[${idx}].body, '${d.num} 본문')">📋 본문만</button>
-            <button class="btn" onclick="copyText(IG_DATA[${idx}].tags, '${d.num} 해시태그')"># 태그만</button>
+            <button class="btn" onclick="copyText(IG_DATA[${idx}].body, '${d.num} 본문')">📋 본문</button>
+            <button class="btn" onclick="copyText(IG_DATA[${idx}].tags, '${d.num} 해시태그')"># 태그</button>
+            <button class="btn btn-edit" onclick="openEditModal('${d.id}', '${d.num} ${esc(d.title)}')">✏️ 수정 요청</button>
           </div>
         </div>`;
       ig.appendChild(el);
     });
 
     updateProgress();
+
+    // ---- EDIT REQUEST SYSTEM (Local Queue + GitHub Issues Sync) ----
+    const REQ_KEY = "g2_stretch_edit_requests_v1";
+    const GH_REPO = "kingspledu/g2-stretch-promo-hub";
+    let localReqs = JSON.parse(localStorage.getItem(REQ_KEY) || "[]");
+    let ghIssuesCount = 0;
+
+    function updateReqBadge() {
+      document.getElementById("reqCnt").textContent = localReqs.length + ghIssuesCount;
+    }
+
+    function openEditModal(cardId, cardLabel) {
+      document.getElementById("editCardId").value = cardId;
+      document.getElementById("editCardLabel").value = cardLabel;
+      document.getElementById("editModalTitle").textContent = `✏️ 수정 요청 등록 — ${cardLabel}`;
+      document.getElementById("editDetail").value = "";
+      document.getElementById("editModalBg").classList.add("open");
+      setTimeout(() => document.getElementById("editDetail").focus(), 50);
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModalBg").classList.remove("open");
+    }
+
+    function buildReqObj() {
+      const detail = document.getElementById("editDetail").value.trim();
+      if (!detail) { alert("수정할 내용을 입력해 주세요."); return null; }
+      return {
+        id: Date.now(),
+        cardId: document.getElementById("editCardId").value,
+        cardLabel: document.getElementById("editCardLabel").value,
+        area: document.getElementById("editArea").value,
+        author: document.getElementById("editAuthor").value.trim() || "고객",
+        detail,
+        time: new Date().toLocaleString("ko-KR")
+      };
+    }
+
+    function saveLocalRequest() {
+      const obj = buildReqObj();
+      if (!obj) return;
+      localReqs.unshift(obj);
+      localStorage.setItem(REQ_KEY, JSON.stringify(localReqs));
+      renderLocalRequests();
+      closeEditModal();
+      showToast("✅ 수정 요청함에 담겼습니다! 상단 [✏️ 수정 요청함]에서 확인하세요.");
+    }
+
+    function submitSingleToGitHub() {
+      const obj = buildReqObj();
+      if (!obj) return;
+      const title = `[수정요청] ${obj.cardId.toUpperCase()} (${obj.area})`;
+      const body = `### 대상 카드\n- ${obj.cardLabel} (\`${obj.cardId}\`)\n- 수정 영역: ${obj.area}\n- 요청자: ${obj.author}\n\n### 수정 요청 내용\n${obj.detail}`;
+      const url = `https://github.com/${GH_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      window.open(url, "_blank", "noopener");
+      closeEditModal();
+      showToast("🚀 GitHub 이슈 등록 창을 열었습니다!");
+    }
+
+    function submitBatchToGitHub() {
+      if (!localReqs.length) { alert("담긴 수정 요청이 없습니다."); return; }
+      const title = `[일괄 수정요청] 홍보 콘텐츠 ${localReqs.length}건`;
+      const body = localReqs.map((r, i) =>
+        `#### ${i+1}. ${r.cardLabel} (\`${r.cardId}\`) — ${r.area}\n- 요청자: ${r.author} (${r.time})\n- 내용:\n${r.detail}`
+      ).join("\n\n---\n\n");
+      const url = `https://github.com/${GH_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    function deleteLocalReq(id) {
+      localReqs = localReqs.filter(r => r.id !== id);
+      localStorage.setItem(REQ_KEY, JSON.stringify(localReqs));
+      renderLocalRequests();
+    }
+
+    function clearLocalRequests() {
+      if (!localReqs.length || !confirm("임시 수정 요청함을 모두 비울까요?")) return;
+      localReqs = [];
+      localStorage.setItem(REQ_KEY, JSON.stringify(localReqs));
+      renderLocalRequests();
+    }
+
+    function copyAllLocalRequests() {
+      if (!localReqs.length) { alert("담긴 수정 요청이 없습니다."); return; }
+      const txt = "[G2 Stretch 홍보 콘텐츠 수정 요청 목록]\n\n" + localReqs.map((r, i) =>
+        `${i+1}. [${r.cardId.toUpperCase()} / ${r.area}] (${r.author})\n- ${r.detail}`
+      ).join("\n\n");
+      copyText(txt, `수정 요청 ${localReqs.length}건`);
+    }
+
+    function exportLocalRequestsJson() {
+      if (!localReqs.length) { alert("담긴 수정 요청이 없습니다."); return; }
+      const blob = new Blob([JSON.stringify(localReqs, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "g2_stretch_edit_requests.json";
+      a.click();
+    }
+
+    function renderLocalRequests() {
+      const box = document.getElementById("localReqList");
+      updateReqBadge();
+      if (!localReqs.length) {
+        box.innerHTML = `<div style="font-size:13.5px;color:#64748b;padding:10px 0;">아직 담긴 수정 요청이 없습니다. 스레드/인스타 탭에서 <strong>[✏️ 수정 요청]</strong> 버튼을 눌러 등록해 보세요.</div>`;
+        return;
+      }
+      box.innerHTML = localReqs.map(r => `
+        <div class="req-item">
+          <div class="req-meta">
+            <span><span class="req-tag">${esc(r.cardId.toUpperCase())}</span> <strong>${esc(r.area)}</strong> · ${esc(r.author)}</span>
+            <span>${esc(r.time)}</span>
+          </div>
+          <div class="req-body">${esc(r.detail)}</div>
+          <div class="btn-row" style="padding-top:0;">
+            <button class="btn" onclick="copyText('${esc(r.cardId.toUpperCase())} (${esc(r.area)}) 수정 요청: ' + localReqs.find(x=>x.id===${r.id}).detail, 'AI 수정 지시문')">🤖 AI 수정 지시문 복사</button>
+            <button class="btn" onclick="deleteLocalReq(${r.id})" style="color:#dc2626;flex:0 0 auto;">삭제</button>
+          </div>
+        </div>`).join("");
+    }
+
+    async function loadGitHubIssues() {
+      const box = document.getElementById("ghReqList");
+      box.innerHTML = `<div style="font-size:13.5px;color:#64748b;padding:10px 0;">GitHub Issues 불러오는 중...</div>`;
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GH_REPO}/issues?state=open&per_page=30`);
+        const data = await res.json();
+        const issues = Array.isArray(data) ? data.filter(x => !x.pull_request) : [];
+        ghIssuesCount = issues.length;
+        updateReqBadge();
+        if (!issues.length) {
+          box.innerHTML = `<div style="font-size:13.5px;color:#64748b;padding:10px 0;">현재 열려 있는 GitHub 수정 요청이 없습니다.</div>`;
+          return;
+        }
+        box.innerHTML = issues.map(it => `
+          <div class="req-item">
+            <div class="req-meta">
+              <strong>#${it.number} ${esc(it.title)}</strong>
+              <span>${new Date(it.created_at).toLocaleDateString("ko-KR")}</span>
+            </div>
+            <div class="req-body">${esc(it.body || "")}</div>
+            <div class="btn-row" style="padding-top:0;">
+              <button class="btn btn-primary" onclick="copyText(${JSON.stringify(it.title + '\\n' + (it.body || ''))}, '이슈 #${it.number} 지시문')">🤖 AI 수정 지시문 복사</button>
+              <a class="btn" href="${it.html_url}" target="_blank" rel="noopener">GitHub에서 보기</a>
+            </div>
+          </div>`).join("");
+      } catch (e) {
+        box.innerHTML = `<div style="font-size:13.5px;color:#dc2626;padding:10px 0;">불러오기 실패: 네트워크 상태를 확인해 주세요.</div>`;
+      }
+    }
+
+    renderLocalRequests();
+    loadGitHubIssues();
   </script>
 </body>
 </html>
