@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G2 Stretch 홍보 허브 — 인스타 &amp; 스레드 20종 원클릭 배포</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fa; --card: #ffffff; --ink: #111827; --muted: #4b5563;
+      --border: #e5e7eb; --teal: #1f6e65; --teal-light: #e6f6f2;
+      --accent: #0f766e; --dark: #0f172a; --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(10px); color: #fff; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .hdr-in { max-width: 1240px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge { background: #ffe066; color: #111827; font-weight: 900; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
+    .brand h1 { font-size: 18px; font-weight: 900; letter-spacing: -0.3px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn { background: rgba(255,255,255,0.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.18); padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .15s; font-family: inherit; }
+    .tab-btn:hover { background: rgba(255,255,255,0.2); }
+    .tab-btn.active { background: #ffe066; color: #111827; border-color: #ffe066; }
+    .progress-pill { font-size: 13px; font-weight: 700; color: #a7f3d0; background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.35); padding: 6px 12px; border-radius: 999px; }
+
+    .hero { max-width: 1240px; margin: 24px auto 12px auto; padding: 0 20px; }
+    .hero-box { background: linear-gradient(135deg, #0f3d3e 0%, #1f6e65 60%, #2e8b7a 100%); color: #fff; border-radius: 20px; padding: 26px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; box-shadow: 0 10px 28px rgba(15, 61, 62, 0.18); }
+    .hero-box h2 { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
+    .hero-box p { font-size: 14.5px; color: rgba(255,255,255,0.88); }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-gold { display: inline-flex; align-items: center; gap: 8px; background: #ffe066; color: #111827; text-decoration: none; font-weight: 900; font-size: 14.5px; padding: 11px 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: transform .15s; }
+    .btn-gold:hover { transform: translateY(-1px); }
+
+    main { max-width: 1240px; margin: 18px auto 60px auto; padding: 0 20px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(15,23,42,0.05); transition: box-shadow .18s; }
+    .card.posted { border-color: #10b981; background: #f0fdf4; }
+    .card-top { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-num { font-size: 12.5px; font-weight: 900; color: var(--teal); background: var(--teal-light); padding: 4px 10px; border-radius: 999px; }
+    .kw-badge { font-size: 12px; font-weight: 700; color: #92400e; background: #fef3c7; padding: 3px 9px; border-radius: 999px; }
+    .done-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: #374151; cursor: pointer; user-select: none; }
+    .img-wrap { position: relative; background: #0f172a; cursor: zoom-in; overflow: hidden; }
+    .img-wrap img { width: 100%; display: block; object-fit: cover; transition: transform .2s; }
+    .img-wrap:hover img { transform: scale(1.015); }
+    .img-bar { position: absolute; bottom: 10px; right: 10px; display: flex; gap: 6px; }
+    .dl-btn { background: rgba(15,23,42,0.88); color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); backdrop-filter: blur(4px); }
+    .dl-btn:hover { background: #1f6e65; }
+
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .card-title { font-size: 16.5px; font-weight: 900; color: var(--ink); line-height: 1.35; }
+    .copy-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px 12px; font-size: 13.5px; color: #1f2937; white-space: pre-wrap; max-height: 175px; overflow-y: auto; line-height: 1.55; }
+    .copy-label { font-size: 11.5px; font-weight: 900; color: #64748b; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.4px; }
+    .tags-box { background: #f1f5f9; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; color: #0f766e; word-break: keep-all; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .btn { flex: 1; min-width: 110px; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #fff; color: #111827; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all .15s; text-align: center; text-decoration: none; }
+    .btn:hover { border-color: var(--teal); color: var(--teal); background: #f0fdfa; }
+    .btn-primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn-primary:hover { background: #15534c; color: #fff; }
+
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .guide-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    .guide-card h3 { font-size: 18px; font-weight: 900; color: var(--teal); margin-bottom: 10px; }
+    .guide-card p, .guide-card li { font-size: 14px; color: #374151; margin-bottom: 6px; }
+    .guide-card ul { padding-left: 18px; }
+
+    .toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px); background: #0f172a; color: #fff; padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none; transition: all .22s; z-index: 99; box-shadow: 0 10px 25px rgba(0,0,0,0.25); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.84); z-index: 80; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+    .modal.open { display: flex; }
+    .modal img { max-width: 92vw; max-height: 90vh; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero-box h2 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr-in">
+      <div class="brand">
+        <span class="brand-badge">G2 STRETCH</span>
+        <h1>인스타 &amp; 스레드 홍보 허브</h1>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('threads', this)">🧵 스레드 10종 (1:1)</button>
+        <button class="tab-btn" onclick="switchTab('instagram', this)">📸 인스타그램 10종 (4:5)</button>
+        <button class="tab-btn" onclick="switchTab('funnel', this)">🎁 무료 샘플 PDF &amp; DM 템플릿</button>
+      </div>
+      <div class="progress-pill" id="progPill">게시 완료: 0 / 20</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-box">
+      <div>
+        <h2>G2 Reading 3× Spiral Stretch — 원클릭 SNS 홍보 대시보드</h2>
+        <p>총 3권 · 45유닛 · 432페이지 · 100% 실사 · 300 DPI | 이미지를 바로 다운로드하고 문구를 버튼 한 번으로 복사해 붙여넣으세요.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-gold" href="G2_Stretch_Vol1_FreeSample_30p.pdf" download>📥 30p 무료 체험판 PDF 다운로드</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="panel-threads" class="panel active">
+      <div class="grid" id="threadsGrid"></div>
+    </section>
+
+    <section id="panel-instagram" class="panel">
+      <div class="grid" id="igGrid"></div>
+    </section>
+
+    <section id="panel-funnel" class="panel">
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>🎁 30페이지 무료 체험판 PDF (DM 리드마그넷)</h3>
+          <p>Vol.1의 <strong>목차(1p) + Cluster 1 ‘Tree Houses’ 3유닛 통째(26p) + 수료증(1p) + 빨간펜 3×3 정답지(2p)</strong>가 모두 담긴 300 DPI 인쇄 최적화 PDF입니다.</p>
+          <div class="btn-row" style="margin-top:14px;">
+            <a class="btn btn-primary" href="G2_Stretch_Vol1_FreeSample_30p.pdf" download>📥 무료 샘플 PDF 다운로드 (24MB)</a>
+            <button class="btn" onclick="copyText(location.href.replace(/index\.html.*$/, '') + 'G2_Stretch_Vol1_FreeSample_30p.pdf', '무료 샘플 PDF 직접 링크')">🔗 PDF 링크 복사</button>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <h3>💬 DM 자동 발송 문구 #1 (즉시 발송용)</h3>
+          <div class="copy-box" id="dm1">안녕하세요 어머님! 😊 댓글 남겨주셔서 감사합니다.
+
+약속드린 [G2 Reading 3× Stretch 무료 체험판 30p PDF] 보내드려요!
+(가족 픽션 → 핵심 논픽션 → 4연 동시 3단계 + 3×3 빨간펜 정답지까지 모두 들어 있습니다)
+
+📥 무료 샘플 바로 받기:
+[여기에 PDF 또는 구글드라이브 링크 붙여넣기]
+
+오늘 바로 출력해서 아이와 15분만 풀어보시고, 궁금한 점은 언제든 답장 주세요! ✨</div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn btn-primary" onclick="copyText(document.getElementById('dm1').innerText, 'DM 자동발송 문구 #1')">📋 DM 문구 #1 복사</button>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <h3>💬 DM 팔로업 문구 #2 (24시간 후 전환용)</h3>
+          <div class="copy-box" id="dm2">어머님, 어제 보내드린 30p 체험판 아이가 잘 풀어보았나요? 😊
+
+Word Bank랑 Sentence Starters 덕분에 아이가 엄마 안 부르고 혼자 끝까지 푸는 걸 보셨을 거예요!
+
+이번에 오픈한 [G2 Stretch 3권 완결 세트 (총 45유닛 · 432페이지)]는
+하루 15분씩 4개월 동안 초등 2학년 핵심 어휘·리딩·라이팅을 완벽히 끝내는 구성입니다.
+
+📚 3권 완결 세트 상세 보기:
+[여기에 구매 링크 붙여넣기]</div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn btn-primary" onclick="copyText(document.getElementById('dm2').innerText, 'DM 팔로업 문구 #2')">📋 DM 문구 #2 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="imgModal" onclick="this.classList.remove('open')">
+    <img id="modalImg" src="" alt="미리보기" />
+  </div>
+  <div class="toast" id="toast">복사 완료!</div>
+
+  <script>
+    const THREADS_DATA = [
+      {
+        id: "th_01", num: "TH #01", kw: "👋", title: "[팩폭·공감] 1권 끝냈는데 단어 기억 못 하는 이유",
+        t1: `초등 영어 리딩 문제집 1권 다 풀었는데,\n아이가 단어 하나도 기억 못 한다고 속상해하지 마세요.\n\n아이 탓이 아니라 ‘1번 노출되고 끝나는’ 문제집 구조 탓입니다.\n\n그래서 미국 G2 리딩 커리큘럼을 아예 3배로 늘렸어요.\n같은 9단어를 [가족 이야기 → 실사 논픽션 → 웃긴 다람쥐 동시]로 3번 자연스럽게 만나게 만들었더니,\n깜지 한 번 안 시키고도 아이가 스펠링을 외웁니다.`,
+        t2: `사진 보시면 똑같은 tree house, oak, lantern, acorns가\n1) 가족 나들이 이야기\n2) 나무집 과학 정보글\n3) 다람쥐 핍의 4연 동시\n에 3번 녹아 있는 게 보이실 거예요.\n\n엄마 잔소리 없이 어휘 잡히는 30페이지 무료 체험 PDF 궁금하시면 댓글에 ‘👋’ 남겨주세요! (DM으로 보내드려요)`
+      },
+      {
+        id: "th_02", num: "TH #02", kw: "종이", title: "[관점·논쟁] 아이패드 앱 vs 종이+연필 하루 15분",
+        t1: `조금 센 얘기 하나만 할게요.\n\n초등 저학년 영어, 아이패드 앱으로 하루 30분 터치하는 것보다\n종이에 연필 쥐고 하루 15분 직접 읽고 쓰는 게 기억에 5배는 더 남습니다.\n\n앱은 끝나면 바로 “유튜브 틀어줘”로 싸우게 되지만,\n종이 워크북은 아이가 연필로 써 내려간 흔적이 그대로 쌓여서 성취감이 달라요.`,
+        t2: `대신 조건이 하나 있어요.\n아이가 쓰다가 막혀서 울지 않게 Word Bank(단어장)랑 Sentence Starters(문장 시작 가이드)가 눈앞에 바로 있어야 합니다.\n\n스크린 타임 죄책감 없이 하루 15분 루틴 잡아보고 싶으신 분?\n댓글에 ‘종이’ 남겨주시면 300 DPI 인쇄용 무료 샘플 30p 보내드릴게요 🖨️`
+      },
+      {
+        id: "th_03", num: "TH #03", kw: "자유", title: "[육아 해방] “엄마 이거 뭐라고 써?” 종결 4대 장치",
+        t1: `엄마표 영어 하다 현타 오는 순간 1위:\n\n워크북 펴주고 주방 가서 설거지하려는 순간\n“엄마! 이거 철자 뭐야?”\n“엄마! 이거 어떻게 시작해?”\n“엄마! 1번 무슨 뜻이야?”\n\n결국 고무장갑 벗고 옆에 앉아 있다가 목소리 커지는 루트… 다들 겪어보셨죠? 😅`,
+        t2: `그래서 제가 워크북 만들 때 딱 하나만 집착했습니다.\n“초등 2학년이 엄마 안 부르고 혼자 끝까지 풀 수 있게 만들자.”\n\n✔ 단어 쓰기엔 무조건 알파벳순 Word Bank\n✔ 문장 쓰기엔 무조건 Sentence Starters\n✔ 순서·문법 1번은 손글씨 예시 답안 미리 작성\n✔ 맨 아래엔 Self-Check 체크박스\n\n오늘 저녁 20분 자유시간 원하시는 어머님, 댓글에 ‘자유’ 남기시면 체험판 PDF 쏴드릴게요 ☕`
+      },
+      {
+        id: "th_04", num: "TH #04", kw: "강아지", title: "[제작자 썰] 강아지·요트 사진 때문에 432p 엎은 썰",
+        t1: `432페이지짜리 초등 영어 워크북 다 만들어 놓고,\n오픈 직전에 전부 다시 엎었습니다.\n\n검수하다 보니 2권 37페이지에 강아지 얼굴이 잘리고 ‘등털’만 나와 있고,\n3권 11페이지엔 요트 실사 대신 검은 도표가 들어가 있더라고요.\n\n“에이 한두 장쯤 괜찮겠지” 하고 넘길 수가 없었습니다.`,
+        t2: `결국 255장 이미지 전수 육안 검수해서 9장 새 실사로 싹 갈아엎고,\n432페이지 전체 레이아웃 프레임·겹침·여백까지 0건 나올 때까지 다시 빌드했습니다.\n\n사진 보시면 왜 엎었는지 바로 이해되실 거예요 😂\n이 정도 집착으로 만든 워크북 무료 체험판 받아보실 분? 댓글에 ‘강아지’ 남겨주세요 🐶`
+      },
+      {
+        id: "th_05", num: "TH #05", kw: "알짜", title: "[여백 팩폭] 하얀 여백만 가득한 문제집 NO! 전 지면 99%",
+        t1: `솔직히 시중 영어 워크북 펼쳤을 때\n위에 문제 5개 달랑 있고 아래 절반이 하얀 여백이면 좀 아깝지 않나요?\n\n프린트해서 쓰는 부모 입장에서는 종이 한 장도 알차야 하잖아요.\n그래서 432페이지 전체의 여백을 픽셀 단위로 계측해서 싹 다 채웠습니다.`,
+        t2: `단순히 글씨만 키운 게 아니라,\n• 단어 카드 아래엔 Part B 문장 쓰기 2줄 추가\n• 선 잇기 아래엔 Part C 문맥 퀴즈 추가\n• 순서 배열 아래엔 스토리 이어 쓰기 추가\n• 그러면서도 초2 글씨에 맞게 줄간격은 오히려 더 넓게 잡았어요.\n\n99% 꽉 찬 알짜 지면, 댓글에 ‘알짜’ 남기시면 30p 무료 PDF 바로 보내드립니다!`
+      },
+      {
+        id: "th_06", num: "TH #06", kw: "매거진", title: "[비주얼] 45유닛 180장 Zero-Reuse 실사 매거진",
+        t1: `초등 2학년 아이한테 유아용 곰돌이 일러스트 워크북 주면\n“엄마 나 애기 아니야” 하고 덮어버립니다.\n\n그래서 3권 45개 유닛을 100% 고화질 실사 사진으로 만들었어요.\n바다거북, 펭귄, 북극여우, 자이언트 판다, 과학박물관 공룡 화석까지—\n게다가 45개 유닛 전체 180장 스토리 사진을 단 한 장도 재사용 안 했습니다.`,
+        t2: `아이가 문제집이 아니라 ‘영어 자연 매거진’ 넘기는 기분으로 읽습니다.\n300 DPI 인쇄용 PDF라 가정용 컬러 프린터로 뽑아도 사진이 선명해요.\n\n실사 퀄리티 직접 눈으로 확인해 보실 분? 댓글에 ‘매거진’ 남겨주세요 📸`
+      },
+      {
+        id: "th_07", num: "TH #07", kw: "루틴", title: "[루틴 공유] 하루 15분 4개월 432페이지 완주 플랜",
+        t1: `초등 1~3학년 엄마표 영어, 거창하게 하루 1시간 잡으면 3일 만에 작심삼일 됩니다.\n딱 하루 15분(2~4페이지)만 꾸준히 가는 게 이기는 게임이에요.\n\n제가 만든 3권(432p) 기준 현실 루틴 공유합니다 👇\n• 월·화: 가족 픽션 읽기 + 이해/단어 (Unit A)\n• 수·목: 핵심 논픽션 + 문법/파닉스 (Unit B)\n• 금: 웃긴 동물 동시 낭독 + 복습 마스터 (Unit C)`,
+        t2: `이렇게 하면 한 주에 1개 주제(9단어)를 3번 돌리고,\n4개월이면 3권 45유닛 432페이지를 싸우지 않고 완주합니다.\n\n이 루틴 그대로 써볼 수 있는 1주차 분량(30p) 무료 체험판 드릴게요!\n댓글에 ‘루틴’ 남겨주세요 🗓️`
+      },
+      {
+        id: "th_08", num: "TH #08", kw: "정답지", title: "[엄마 편의] 3×3 빨간펜 축소판 정답지 + 리딩 수료증",
+        t1: `엄마표 영어 해보신 분들은 공감하실 텐데,\n텍스트로만 쭉 적힌 정답지 보면서 채점하는 거 은근 스트레스예요.\n\n그래서 권당 95페이지 전체 워크시트를 3×3 풀컬러 축소판 + 빨간펜 오버프린트 정답지로 자동 제작해 넣었습니다.\n아이가 푼 종이랑 나란히 대보면 1초 만에 채점 끝나요.`,
+        t2: `맨 뒷장엔 아이가 마스터한 단어 6개를 적고 엄마 사인을 받는 Reading Star 수료증도 넣었어요.\n1권 끝내고 수료증에 사인해 주면, 아이가 2권은 자기가 먼저 꺼내 옵니다 🏆\n\n정답지까지 포함된 체험판 PDF 받아보실 분, 댓글에 ‘정답지’ 남겨주세요!`
+      },
+      {
+        id: "th_09", num: "TH #09", kw: "동시", title: "[장르 믹스] 가족 픽션 · 필드노트 · 4연 동시",
+        t1: `아이가 영어 동화책은 좋아하는데 논픽션만 주면 하품하나요?\n반대로 과학책만 좋아하고 스토리텔링은 지루해하나요?\n\n그럴 땐 같은 단어로 3가지 장르를 섞어 먹이는 게 답입니다.\n1) 가족 대화 픽션으로 말문 트고\n2) 실사 필드노트로 배경지식 쌓고\n3) 4연 라임 동시로 소리 내어 읽으며 리듬감까지!`,
+        t2: `특히 3번째 동시 페이지 아래엔 Rhyming Pair(라임 단어 찾기) 쓰기 칸까지 있어서\n아이가 소리 내어 읽으면서 파닉스 감각이 저절로 붙어요.\n\n3가지 장르가 한 세트로 묶인 무료 샘플 30p, 댓글에 ‘동시’ 남기시면 보내드릴게요 🎵`
+      },
+      {
+        id: "th_10", num: "TH #10", kw: "무료샘플", title: "[무료 배포] 30페이지 통째 무료 PDF 조건 없이 배포",
+        t1: `432페이지짜리 초등 영어 리딩 워크북(3권 세트)을 완성했습니다.\n\n“좋다”고 백 마디 설명하는 것보다,\n어머님과 아이가 직접 프린트해서 한 번 풀어보시는 게 제일 정확하니까요.\n\nVol.1 첫 번째 클러스터(3유닛 · 총 30페이지 + 빨간펜 정답지)를 조건 없이 무료 PDF로 배포합니다.`,
+        t2: `✔ 3배 누적 반복 어휘 (같은 9단어 × 3장르)\n✔ 100% 실사 사진 · Zero-Reuse\n✔ 전 페이지 Word Bank & Sentence Starters 완비\n✔ 300 DPI 인쇄 최적화 PDF\n\n받아서 오늘 바로 출력해 아이에게 줘 보세요. 반응이 다를 겁니다.\n팔로우 + 댓글에 ‘무료샘플’ 남겨주시면 DM으로 바로 링크 보내드릴게요! 🎁👇`
+      }
+    ];
+
+    const IG_DATA = [
+      {
+        id: "ig_01", num: "IG #01", kw: "샘플", title: "[대표 론칭] 3배 누적 반복 초등 리딩 워크북",
+        body: `미국 초등 리딩 워크북, 좋다고 해서 사줬는데…\n한 단원 풀고 나면 아이가 단어를 하나도 기억 못 한 적 있으시죠? 😭\n\n아이가 머리가 나빠서가 아니라, ‘한 번 보고 지나가는 구조’ 때문이에요.\n그래서 기존 초등 2학년(G2) 리딩 커리큘럼을 3배 누적 반복(3× Spiral) 구조로 완전히 재설계했습니다.\n\n✅ Step 1 (가족 픽션): 따뜻한 가족 이야기로 핵심 9단어 첫 만남\n✅ Step 2 (핵심 논픽션): 같은 9단어를 실사 정보글·필드노트로 깊이 읽기\n✅ Step 3 (유머·동물·동시): 장난꾸러기 다람쥐 핍과 동시로 9단어 완벽 마스터!\n\n여기에 엄마가 옆에 안 붙어 있어도 아이가 혼자 풀 수 있도록\n✔ 전 단어 쓰기 Word Bank\n✔ 전 문장 쓰기 Sentence Starters\n✔ 3×3 풀컬러 빨간펜 정답지 & 수료증까지 432페이지 꽉 채웠습니다.\n\n🎁 구매 전에 먼저 아이와 풀어보세요!\n댓글에 ‘샘플’이라고 남겨주시면, [Tree Houses 3유닛 통째 체험판 30p PDF]를 DM으로 바로 보내드릴게요! 👇`,
+        tags: `#엄마표영어 #초등영어워크북 #영어리딩워크북 #초등2학년영어 #영어홈스쿨링 #프린터블워크북 #영어독해 #자기주도영어 #G2리딩 #엄마표영어자료`
+      },
+      {
+        id: "ig_02", num: "IG #02", kw: "단어", title: "[어휘 누적] 깜지 10번보다 강한 ‘3번 만나는 어휘’",
+        body: `“tree house 10번씩 써!”\n이렇게 외운 단어는 내일 아침이면 70%가 날아가고, 남는 건 영어에 대한 거부감뿐입니다.\n\n우리 아이 뇌는 ‘같은 단어를 다른 맥락에서 3번 만날 때’ 비로소 자기 단어로 저장합니다.\n\n[G2 Stretch]는 15개 주제를 총 45개 유닛으로 확장했어요.\n아이는 매주 새로운 이야기를 읽는 줄 알지만, 사실은 핵심 어휘 9개를 가족 이야기 → 논픽션 → 웃긴 동물 동시로 3번 자연스럽게 복습하고 있죠. 💡\n\n📥 이 3단계 구조를 직접 확인해 보고 싶다면?\n댓글에 ‘단어’ 남겨주시면 1클러스터(30p) 무료 체험 PDF를 DM으로 쏴드릴게요!`,
+        tags: `#초등영단어 #영어단어암기법 #엄마표영어팁 #초등리딩 #스파이럴학습 #영어학습지 #초등영어홈스쿨`
+      },
+      {
+        id: "ig_03", num: "IG #03", kw: "자기주도", title: "[엄마 해방] 질문이 사라진 4가지 자기주도 장치",
+        body: `엄마표 영어 하다 제일 지치는 순간, 언제세요?\n저는 아이가 워크북 펴고 30초 만에 “엄마, lantern 스펠링이 뭐야?”, “엄마, 이거 영어로 어떻게 시작해?” 계속 부를 때였어요. 😩\n\n그래서 이번 워크북은 ‘초등 2학년이 엄마 없이 혼자 풀 수 있는가?’를 최우선 기준으로 만들었습니다.\n\n1️⃣ 단어 쓰는 모든 페이지에 알파벳순 Word Bank 배치\n2️⃣ 문장 쓰는 모든 페이지에 Sentence Starters(문장 시작 표현) 제공\n3️⃣ 순서 배열·문법·Word Family 1번 문항은 손글씨 예시 답안 완성\n4️⃣ 페이지 맨 아래 Self-Check 자가 점검 체크박스 탑재\n\n오늘 저녁엔 워크북 한 챕터 건네고, 어머님은 따뜻한 커피 한 잔 하세요. ☕✨\n댓글에 ‘자기주도’ 남기시면 무료 샘플 PDF 바로 보내드립니다!`,
+        tags: `#자기주도학습 #엄마표영어루틴 #초등영어공부 #워킹맘영어 #초등맘소통 #영어워크시트 #홈스쿨링`
+      },
+      {
+        id: "ig_04", num: "IG #04", kw: "실사", title: "[비주얼 차별화] 100% 고화질 실사 · Zero-Reuse",
+        body: `초등 1~3학년만 되어도 알록달록 유치한 유아 그림책은 시시해하죠.\n반대로 글자만 빽빽한 문제집은 펴자마자 덮어버립니다.\n\n그래서 100% 고화질 실사 사진으로 전권을 채웠습니다. 📸\n바다거북, 아기 골든리트리버, 북극여우, 과학박물관 공룡 화석까지—\n특히 3권 45개 유닛에 들어가는 180장 이상의 스토리·모티프 사진을 단 한 장도 재사용(Zero-Reuse)하지 않았습니다.\n\n매 페이지 넘길 때마다 새로운 장면을 만나는 즐거움, 무료 샘플로 직접 확인해 보세요!\n댓글에 ‘실사’ 남겨주시면 300 DPI 고화질 샘플 PDF를 DM으로 보내드릴게요. 💌`,
+        tags: `#실사영어교재 #논픽션리딩 #초등영어리딩 #내셔널지오그래픽키즈 #엄마표리딩 #초등2학년추천도서`
+      },
+      {
+        id: "ig_05", num: "IG #05", kw: "목차", title: "[여백 0%] 432페이지 전 지면 99% 고밀도 액티비티",
+        body: `프린터블 워크북 사봤는데, 한 장에 문제 4개 있고 밑에 절반이 텅 비어 있어서 아쉬웠던 적 있으시죠?\n\n저희는 출력하는 종이 한 장, 잉크 한 방울도 아깝지 않게 전 페이지 지면 충전율 97~99%로 정밀 설계했습니다.\n\n✔ 단순 단어 쓰기 끝? ❌ → Part B 문장 적용 쓰기까지 한 장에!\n✔ 단순 선 잇기 끝? ❌ → 7쌍 매칭 + Part C 문맥 퀴즈까지!\n✔ 글씨 큰 초등 저학년을 위해 필기 줄간격은 오히려 더 넓게(44~48px) 최적화!\n\n댓글에 ‘목차’ 남겨주시면 전체 45유닛 목차표와 무료 체험판 PDF를 보내드릴게요!`,
+        tags: `#초등영어문제집 #영어워크북추천 #프린터블영어 #초등영어쓰기 #영어라이팅 #엄마표영어교재`
+      },
+      {
+        id: "ig_06", num: "IG #06", kw: "스토리", title: "[3장르 맛보기] 가족 픽션 · 논픽션 · 4연 동시",
+        body: `픽션만 좋아하는 아이는 논픽션을 지루해하고, 논픽션만 보는 아이는 대화체·동시 리듬에 약합니다.\n\n[G2 Stretch]는 한 주제를 3가지 장르로 요리합니다. 🍽️\n🏡 1단계 가족 픽션: 따뜻한 대화체로 부담 없이 워밍업\n🔍 2단계 핵심 논픽션 & 필드노트: 생생한 배경지식과 사실 읽기\n🐿️ 3단계 유머 동물 동시: 라임(운율)을 타며 소리 내어 읽는 재미!\n\n스토리 페이지마다 하단에 Quick Story Check(True/False)와 After You Read 낭독 미션까지 들어가 있어요.\n댓글에 ‘스토리’ 남기시면 3장르가 모두 담긴 무료 샘플을 DM으로 드립니다!`,
+        tags: `#초등영어원서 #논픽션영어 #영어동시 #영어낭독 #초등영어읽기 #엄마표독서`
+      },
+      {
+        id: "ig_07", num: "IG #07", kw: "체크", title: "[정보형 저장 📌] 초등 영어 워크북 체크리스트 5",
+        body: `서점이나 온라인에서 초등 영어 워크북 고르실 때, 혹시 “표지가 예뻐서” 고르고 계신가요? 🤔\n실패 없는 리딩 워크북 체크리스트 5가지를 정리했습니다. (저장해 두고 교재 고를 때 꼭 꺼내보세요! 📌)\n\n1. 핵심 어휘가 3회 이상 다른 문맥에서 반복되는지\n2. 아이가 혼자 풀 수 있는 Word Bank & 문장 시작 가이드가 있는지\n3. 초등 저학년 글씨를 감당할 넉넉한 쓰기 줄간격인지\n4. 픽션 + 논픽션 + 운율(동시)가 골고루 들어 있는지\n5. 엄마의 채점 피로를 줄여주는 시각적 정답지가 있는지\n\n이 5가지 기준을 100% 만족시키려고 직접 만든 교재가 바로 G2 Stretch 3권 세트입니다.\n댓글에 ‘체크’ 남겨주시면 무료 체험 PDF로 보내드릴게요!`,
+        tags: `#초등영어교재추천 #엄마표영어로드맵 #초등영어공부법 #영어워크북비교 #초등1학년영어 #초등2학년영어 #초등3학년영어`
+      },
+      {
+        id: "ig_08", num: "IG #08", kw: "완주", title: "[엄마 편의] 빨간펜 3×3 정답지 + 리딩 스타 수료증",
+        body: `뒤쪽 정답지 찾다가 1번, 2번, 3번 눈 빠질 뻔한 적 있으시죠? 👀\n\n미국 정통 워크북 방식 그대로, 실제 페이지를 3×3 축소판으로 줄여 정답을 빨간펜으로 바로 얹은 Answer Key를 권당 10페이지(95개 워크시트) 꽉 채워 넣었습니다.\n\n그리고 책 맨 뒤에는 Tracking Form & Reading Star 수료증을 넣었습니다.\n15유닛을 완주하면 내가 외운 단어 6개를 직접 적고, 엄마·선생님 서명을 받는 수료증으로 뿌듯하게 마무리합니다. 🏆\n\n댓글에 ‘완주’ 남기시면 정답지까지 포함된 무료 체험 PDF 보내드릴게요!`,
+        tags: `#영어정답지 #초등공부습관 #영어완주인증 #엄마표영어성공기 #초등영어학습지 #홈스쿨링루틴`
+      },
+      {
+        id: "ig_09", num: "IG #09", kw: "비하인드", title: "[제작 비하인드] 강아지 사진 하나 때문에 432p 엎은 이유",
+        body: `솔직히 말씀드릴게요. 사실 며칠 전에 3권 432페이지 작업이 한 번 끝났었습니다.\n그런데 마지막 육안 검수를 하다가 2권 37페이지에서 강아지 얼굴이 잘리고 등만 나온 사진, 그리고 3권 11페이지의 어색한 요트 도표를 발견했어요.\n\n내 아이가 매일 펼칠 책인데, 그 한 페이지 때문에 흥미가 떨어지면 안 되잖아요.\n결국 255장 이미지를 전수 검수해 9장을 새 실사로 교체하고, 432페이지 전체의 여백과 줄간격까지 다시 다 뜯어고쳤습니다. 🛠️✨\n\n✔ 전권 오버플로우 0건 ✔ 프레임 이탈 0건 ✔ 지면 충전율 97~99%\n타협 없이 만든 프리미엄 워크북, 댓글에 ‘비하인드’ 남겨주시면 30p 무료 샘플로 직접 검증해 보실 수 있어요!`,
+        tags: `#워크북제작기 #엄마표영어제작 #디테일의차이 #프리미엄워크북 #초등영어자료 #인디크리에이터`
+      },
+      {
+        id: "ig_10", num: "IG #10", kw: "오픈", title: "[오픈 오퍼] 3권 432페이지 완결 세트 오픈 + 무료 체험",
+        body: `드디어 기다리시던 G2 Reading 3× Stretch 3권 완결 세트(총 432p)가 오픈했습니다! 🎉\n\n📚 전체 구성 한눈에 보기\n• Vol. 1 (144p): 5개 주제 × 3유닛 = 15유닛 + 정답지 + 수료증\n• Vol. 2 (144p): 5개 주제 × 3유닛 = 15유닛 + 정답지 + 수료증\n• Vol. 3 (144p): 5개 주제 × 3유닛 = 15유닛 + 정답지 + 수료증\n• 300 DPI 인쇄 최적화 Flattened PDF (제본·가정 출력·굿노트 완벽 호환!)\n\n👇 지금 댓글에 ‘오픈’을 남겨주세요!\n무료 30p 체험판 PDF와 3권 세트 오픈 특가 링크를 DM으로 바로 보내드립니다!`,
+        tags: `#초등영어워크북오픈 #영어리딩세트 #엄마표영어 #초등2학년영어 #굿노트영어 #프린터블PDF #영어홈스쿨링`
+      }
+    ];
+
+    const STORE_KEY = "g2_stretch_promo_posted_v1";
+    let postedMap = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+
+    function updateProgress() {
+      const done = Object.values(postedMap).filter(Boolean).length;
+      document.getElementById("progPill").textContent = `게시 완료: ${done} / 20`;
+    }
+
+    function togglePosted(id, cb) {
+      postedMap[id] = cb.checked;
+      localStorage.setItem(STORE_KEY, JSON.stringify(postedMap));
+      const card = document.getElementById("card-" + id);
+      if (card) card.classList.toggle("posted", cb.checked);
+      updateProgress();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    async function copyText(txt, label) {
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast(`✅ ${label} 복사 완료! 바로 붙여넣으세요.`);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+        showToast(`✅ ${label} 복사 완료!`);
+      }
+    }
+
+    function openZoom(src) {
+      document.getElementById("modalImg").src = src;
+      document.getElementById("imgModal").classList.add("open");
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("panel-" + name).classList.add("active");
+    }
+
+    function esc(s) {
+      return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    // Render Threads 10
+    const tg = document.getElementById("threadsGrid");
+    THREADS_DATA.forEach((d, idx) => {
+      const isDone = !!postedMap[d.id];
+      const el = document.createElement("article");
+      el.className = "card" + (isDone ? " posted" : "");
+      el.id = "card-" + d.id;
+      el.innerHTML = `
+        <div class="card-top">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="card-num">${d.num} · 1:1</span>
+            <span class="kw-badge">댓글: ${esc(d.kw)}</span>
+          </div>
+          <label class="done-lbl"><input type="checkbox" ${isDone ? "checked" : ""} onchange="togglePosted('${d.id}', this)" /> 게시 완료</label>
+        </div>
+        <div class="img-wrap" onclick="openZoom('images/${d.id}.png')">
+          <img src="images/${d.id}.png" alt="${esc(d.title)}" loading="lazy" />
+          <div class="img-bar" onclick="event.stopPropagation()">
+            <a class="dl-btn" href="images/${d.id}.png" download="${d.id}.png">⬇ 이미지 다운로드</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">${esc(d.title)}</div>
+          <div><div class="copy-label">1타래 (메인 스레드)</div><div class="copy-box">${esc(d.t1)}</div></div>
+          <div><div class="copy-label">2타래 (이어쓰기 + 댓글 유도)</div><div class="copy-box">${esc(d.t2)}</div></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="copyText(THREADS_DATA[${idx}].t1, '${d.num} 1타래')">📋 1타래 복사</button>
+            <button class="btn" onclick="copyText(THREADS_DATA[${idx}].t2, '${d.num} 2타래')">📋 2타래 복사</button>
+            <button class="btn" onclick="copyText(THREADS_DATA[${idx}].t1 + '\\n\\n---\\n\\n' + THREADS_DATA[${idx}].t2, '${d.num} 전체')">📋 전체 복사</button>
+          </div>
+        </div>`;
+      tg.appendChild(el);
+    });
+
+    // Render Instagram 10
+    const ig = document.getElementById("igGrid");
+    IG_DATA.forEach((d, idx) => {
+      const isDone = !!postedMap[d.id];
+      const el = document.createElement("article");
+      el.className = "card" + (isDone ? " posted" : "");
+      el.id = "card-" + d.id;
+      el.innerHTML = `
+        <div class="card-top">
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="card-num">${d.num} · 4:5</span>
+            <span class="kw-badge">댓글: ${esc(d.kw)}</span>
+          </div>
+          <label class="done-lbl"><input type="checkbox" ${isDone ? "checked" : ""} onchange="togglePosted('${d.id}', this)" /> 게시 완료</label>
+        </div>
+        <div class="img-wrap" onclick="openZoom('images/${d.id}.png')">
+          <img src="images/${d.id}.png" alt="${esc(d.title)}" loading="lazy" />
+          <div class="img-bar" onclick="event.stopPropagation()">
+            <a class="dl-btn" href="images/${d.id}.png" download="${d.id}.png">⬇ 이미지 다운로드</a>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">${esc(d.title)}</div>
+          <div><div class="copy-label">인스타그램 피드 본문</div><div class="copy-box">${esc(d.body)}</div></div>
+          <div class="tags-box">${esc(d.tags)}</div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="copyText(IG_DATA[${idx}].body + '\\n\\n' + IG_DATA[${idx}].tags, '${d.num} 본문+해시태그')">📋 전체 복사</button>
+            <button class="btn" onclick="copyText(IG_DATA[${idx}].body, '${d.num} 본문')">📋 본문만</button>
+            <button class="btn" onclick="copyText(IG_DATA[${idx}].tags, '${d.num} 해시태그')"># 태그만</button>
+          </div>
+        </div>`;
+      ig.appendChild(el);
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
